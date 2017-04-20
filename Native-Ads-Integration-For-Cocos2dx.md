@@ -73,9 +73,8 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 複数ネイティブ広告の振り分け処理には、`CCGNNativeAd`の`zoneID`情報で行います。  
 配列`nativeAds`の要素数： 1個　`CCGNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
 
-- HelloworldScene の実装例：
+- HelloworldScene.h の実装例：
 
-HelloworldScene.h
     ```cpp
     #include "CCGNNativeAd.h"
     #include "CCGNNativeAdRequest.h"
@@ -95,7 +94,7 @@ HelloworldScene.h
     };
     ```
 
-HelloworldScene.cpp
+- HelloworldScene.cpp の実装例：
     ```cpp
     #include "HelloWorldScene.h"
     USING_NS_CC;
