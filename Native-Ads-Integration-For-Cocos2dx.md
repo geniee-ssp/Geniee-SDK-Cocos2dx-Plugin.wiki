@@ -47,7 +47,7 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     ```
     GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
     ```  
-`YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
+    `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
 
 1. `CCGNNativeAdRequestDelegate`インタフェースの実装クラスを設定します。  
 ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
