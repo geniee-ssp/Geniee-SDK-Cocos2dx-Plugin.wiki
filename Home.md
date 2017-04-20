@@ -2,8 +2,9 @@
 
 ### スタートガイド
   - [[App IDの取得|Get-AppID]]
-  - [[Android用広告SDKの導入|Install-Android-SDK]]
+  - [Android用広告SDKの導入](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
   - [[Cocos2dx広告SDKの導入|Install-Cocos2dx-SDK]]
+
 
 ### 広告SDKの実装
   - [[ネイティブ広告|Native-Ads-Integration-For-Cocos2dx]]
