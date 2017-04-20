@@ -83,15 +83,11 @@ HelloworldScene.h
     {
     public:
         static cocos2d::Scene* createScene();
-
         virtual bool init();
- 
         // a selector callback
         void menuCloseCallback(cocos2d::Ref* pSender);
- 
         // implement the "static create()" method manually
         CREATE_FUNC(HelloWorld);
-     
         // CCGNNativeAdRequestDelegate callback
         virtual void onNativeAdsLoaded(std::vector<GNSAdSDK::CCGNNativeAd*> nativeAds);
         virtual void onNativeAdsFailedToLoad();
@@ -103,7 +99,6 @@ HelloworldScene.cpp
     ```cpp
     #include "HelloWorldScene.h"
     USING_NS_CC;
-    
     Scene* HelloWorld::createScene()
     {
         return HelloWorld::create();
@@ -120,7 +115,6 @@ HelloworldScene.cpp
         GNSAdSDK::CCGNNativeAdRequest::loadAds();
         return true;
     }
-
     void HelloWorld::onNativeAdsLoaded(std::vector<GNSAdSDK::CCGNNativeAd*> nativeAds) {
         for (GNSAdSDK::CCGNNativeAd* _nativeAd : nativeAds) {
             log("NativeAd zoneID=%s", _nativeAd->zoneID);
@@ -148,11 +142,9 @@ HelloworldScene.cpp
         }
         log("NativeAd load success.");
     }
-    
     void HelloWorld::onNativeAdsFailedToLoad() {
         log("NativeAd load faital.");
     }
-    
     bool HelloWorld::onShouldStartInternalBrowserWithClick(const char* url) {
         log("NativeAd click=%s", url);
         label->setString("NativeAd should start internal browser with click");
