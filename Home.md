@@ -1,7 +1,7 @@
 ## Geniee Cocos2dx SDK
 
 ### スタートガイド
-  - [[App IDの取得|Get-AppID]]
+  - [App IDの取得](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Get-AppID)
   - [Android用広告SDKの導入](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
   - [[Cocos2dx広告SDKの導入|Install-Cocos2dx-SDK]]
 
