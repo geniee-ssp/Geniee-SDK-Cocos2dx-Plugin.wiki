@@ -98,7 +98,9 @@ HelloworldScene.h
         virtual bool onShouldStartInternalBrowserWithClick(const char* url);
     };
     ```
+
 HelloworldScene.cpp
+
     ```cpp
     #include "HelloWorldScene.h"
     USING_NS_CC;
