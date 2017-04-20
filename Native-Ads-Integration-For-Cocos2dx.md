@@ -75,7 +75,9 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     - 1個　`CCGNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
 
 - HelloworldScene の実装例：
+
 HelloworldScene.h
+
     ```cpp
     #include "CCGNNativeAd.h"
     #include "CCGNNativeAdRequest.h"
