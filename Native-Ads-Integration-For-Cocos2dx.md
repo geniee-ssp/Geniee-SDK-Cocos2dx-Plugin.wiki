@@ -197,7 +197,7 @@ HelloworldScene.cpp
 - 新しい広告表示には、ネイティブ広告を再取得する必要があります。
 
     ```cpp
-    nativeAd.onTrackingImpression();
+    nativeAd->onTrackingImpression();
     ```
 
 ## ネイティブ広告のクリックトラッキング
@@ -205,7 +205,7 @@ HelloworldScene.cpp
 - ネイティブ広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
 
     ```cpp
-    nativeAd.onTrackingClick();
+    nativeAd->onTrackingClick();
     ```
 
 ## クリックのランディングページ画面遷移の制御
