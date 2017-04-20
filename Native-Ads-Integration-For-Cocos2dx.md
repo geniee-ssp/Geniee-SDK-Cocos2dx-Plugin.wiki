@@ -72,6 +72,7 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 受信したネイティブ広告`CCGNNativeAd`は、配列の`nativeAds`引数で渡されます。  
 複数ネイティブ広告の振り分け処理には、`CCGNNativeAd`の`zoneID`情報で行います。  
 配列`nativeAds`の要素数：
+
     - 1個　`CCGNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
 
 - HelloworldScene の実装例：
