@@ -76,7 +76,6 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 - HelloworldScene の実装例：
 
 HelloworldScene.h
-
     ```cpp
     #include "CCGNNativeAd.h"
     #include "CCGNNativeAdRequest.h"
@@ -101,7 +100,6 @@ HelloworldScene.h
     ```
 
 HelloworldScene.cpp
-
     ```cpp
     #include "HelloWorldScene.h"
     USING_NS_CC;
