@@ -32,13 +32,13 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     #include "CCGNNativeAdRequest.h"
     ```
 
-2. `CCGNNativeAdRequestDelegate`インタフェースを実装します。
+1. `CCGNNativeAdRequestDelegate`インタフェースを実装します。
     ```cpp
     class HelloWorld : public cocos2d::Scene, CCGNNativeAdRequestDelegate {
     }
     ```
 
-4. `CCGNNativeAdRequest` のインスタンスを初期化します。
+1. `CCGNNativeAdRequest` のインスタンスを初期化します。
   - 初期化 API  
     ```
     GNSAdSDK::CCGNNativeAdRequest::initialize(const char* zoneId);
@@ -49,19 +49,19 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     ```  
 `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
 
-5. `CCGNNativeAdRequestDelegate`インタフェースの実装クラスを設定します。  
+1. `CCGNNativeAdRequestDelegate`インタフェースの実装クラスを設定します。  
 ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
 `CCGNNativeAdRequestDelegate`インタフェースの実装した変数を設定します。
     ```cpp
     GNSAdSDK::CCGNNativeAdRequest::setDelegate(this);
     ```
 
-6. ネイティブ広告をロードします。
+1. ネイティブ広告をロードします。
     ```cpp
     GNSAdSDK::CCGNNativeAdRequest::loadAds();
     ```
 
-7. `CCGNNativeAdRequestDelegate`インタフェースの実装  
+1. `CCGNNativeAdRequestDelegate`インタフェースの実装  
 `CCGNNativeAdRequestDelegate`のコールバック関数を実装し、  
 ネイティブ広告のロードイベントの結果を受け取ります。
     ```cpp
