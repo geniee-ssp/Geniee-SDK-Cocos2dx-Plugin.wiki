@@ -150,7 +150,7 @@ Android ネイティブ広告配信には、下記クラスを使用します。
         log("NativeAd load success.");
     }
     void HelloWorld::onNativeAdsFailedToLoad() {
-        log("NativeAd load faital.");
+        log("NativeAd load fatal.");
     }
     bool HelloWorld::onShouldStartInternalBrowserWithClick(const char* url) {
         log("NativeAd click=%s", url);
