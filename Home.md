@@ -16,7 +16,7 @@
 
 #### Getting Started
   - [How to Get App ID](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/How-to-get-AppID-English)
-  - [[The Introduction of Advertising SDK|The Introduction of Advertising SDK-english]]
+  - [[The Introduction of Cocos2dx Android advertisement SDK|The Introduction of Cocos2dx Android advertisement SDK-english]]
 
 #### Ads SDK Integration
   - [[Native Ads|Native-Ads-Integration-For-Cocos2dx-english]]
