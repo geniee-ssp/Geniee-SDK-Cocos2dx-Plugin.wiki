@@ -4,11 +4,18 @@ If you find a trouble on the SDK introduction, you can find the specific cause b
 Please do not output logs when you release application.
 
 
-## Setting Debug logs output
+## Cocos　Setting Debug logs output
 
 - Set logs output flag  
+    ```cpp
+    log("NativeAd zoneID=%s", zoneID);
+    ```
+
+## Android Setting Debug logs output
+
+- Set log output flags such as AppActivity.java and ~ Bridge.java.
     ```java
-    adView.setLogPriority(GNAdLogger.INFO);
+    request.setLogPriority(GNAdLogger.INFO);
     ```
 
 - Set list of log output flag
