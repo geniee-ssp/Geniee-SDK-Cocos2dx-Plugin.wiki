@@ -215,7 +215,7 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 - true 外部ブラウザを起動しません。
 
     ```cpp
-    virtual bool onShouldStartInternalBrowserWithClick(const char* url)
+    virtual bool onShouldStartInternalBrowserWithClick(const char* landingURL)
     ```
 
 ## ネイティブ広告の再取得
