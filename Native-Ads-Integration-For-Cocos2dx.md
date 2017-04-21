@@ -219,6 +219,14 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     virtual bool onShouldStartInternalBrowserWithClick(const char* landingURL)
     ```
 
+    ```cpp
+    bool HelloWorld::onShouldStartInternalBrowserWithClick(const char* landingURL) {
+        log("NativeAd click=%s", landingURL);
+        return false;
+    }
+    ```
+
+
 ## ネイティブ広告の再取得
 
 - 新しい広告表示には、ネイティブ広告を再取得する必要があります。
