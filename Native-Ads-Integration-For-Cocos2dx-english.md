@@ -1,36 +1,36 @@
 ## Native Ads Integration For Android
 
 Native Ads are a component-based ad format that allow publisher to display the customized ads on the application, how layouts headlines and call to action button. By choosing colors, image size and fonts etc for your application, you are able to display natural, well matched advertisement that can give better user experience. Ad impressions, ad clicks tracking, processing Advertising SDK.
+Cocos2dxNativeAdSDK maps AndroidNativeAdSDK.
 
+## Support OS
+- I only support Android.
 
-## Preparation
-Preparation Integration for Native Ads, please look at [Install Android SDK] below.  
-You must install Geniee SDK to project.  
-[Install Android SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
+## Preparing to implement Cocos2dx native ads
+[Cocos2dx native ad implementation](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Native-Ads-Integration-For-Android)
 
 ## Class and Interface
 Android native ad delivery, use the following class.  
-- GNNativeAdRequest : Class to Request Native Ad with asynchronous
-- GNNativeAd : Class to provide information of Native Ad
-- GNNativeAdRequestListener Interface to receive loading event of Native Ad
+- CCGNNativeAdRequest : Class to Request Native Ad with asynchronous
+- CCGNNativeAd : Class to provide information of Native Ad
+- CCGNNativeAdRequestDelegate : Interface to receive loading event of Native Ad
+- jp_co_geniee_sdk_ads_nativead_GNNativeAdActivityBridge : A class that mediates native ad's android callback
 
 ## Initialize SDK  
 Initialize SDK with the global App.
 
 1. Initialize SDK with the global  
     (Ex：Initialization when Application is started.)
-    ```java
-    import android.app.Application;
-    import jp.co.geniee.gnadsdk.common.GNAdSDK;
+    ```cpp
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
+    ```
+## Initialization of SDK when acquiring multiple  
+Initialize SDK with the global App.
 
-    public class MyApplication extends Application {
-        GNAdSDK gnadsdk = null;
-        @Override
-        public void onCreate() {
-            GNAdSDK gnadsdk = GNAdSDK.getInstatnce(getApplicationContext());
-            gnadsdk.init();
-        }
-    }
+1. Initialize SDK with comma-separated parameters.
+    (Ex：Initialization when Application is started.)
+    ```cpp
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID,YOUR_SSP_APP_ID2");
     ```
 
 ## Set Up Native Ads
