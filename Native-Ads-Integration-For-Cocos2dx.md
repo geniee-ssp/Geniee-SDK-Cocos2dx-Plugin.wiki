@@ -1,9 +1,10 @@
 ## Cocos2dx ネイティブ広告の実装
 ネイティブ広告では、完成した広告レイアウトを提供するのではなく、広告コンテンツ(部品)を提供することにより、オリジナルデザインで広告を配信する事ができます。タイトルや説明テキスト、アイコンなど、好きなデザインで配信する事が可能です。
 広告インプレッション、広告クリックのトラッキングは、広告SDKで処理します。
+Cocos2dxNativeAdSDKはAndroidNativeAdSDKをマッピングしています。
 
 ## サポートOS
-- Android
+- Androidのみサポートしてます
 
 ## Cocos2dx ネイティブ広告の実装準備
 [Android ネイティブ広告の実装](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Native-Ads-Integration-For-Android)
@@ -21,7 +22,8 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 1. グローバルでSDK初期化します。  
     (例：広告表示画面初期化時。)
     ```cpp
-    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID"); // zone_idが1つの場合
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID,YOUR_SSP_APP_ID2"); // zone_idが２つの場合
     ```
 
 ## ネイティブ広告の取得
