@@ -17,7 +17,7 @@
 
 ## Geniee Android SDK のダウンロード
 
-以下の URL から Geniee Cocos2dx SDK をダウンロードします。
+以下の URL から Geniee Android SDK をダウンロードします。
 
 - **[Geniee-Android-SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/releases)**
 
