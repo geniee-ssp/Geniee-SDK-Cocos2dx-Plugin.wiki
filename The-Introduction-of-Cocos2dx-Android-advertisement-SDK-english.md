@@ -14,7 +14,6 @@ How to install:
 Download Geniee Cocos2dx SDK from following URL
 
 - **[Geniee-Cocos2dx-Plugin](https://github.com/geniee-ssp/Geniee-Cocos2dx-Plugin/releases)**
- SDK
 
 Download Geniee Android SDK from following URL
 
