@@ -3,7 +3,7 @@
 ### バグ報告と改善要望のルール
 
 - バグ報告について、わかる範囲でご記入願いします。
- - App ID ( [App IDの取得](Get-AppID) を参考)
+ - App ID ( [App IDの取得](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Get-AppID) を参考)
  - 発生日時
  - トラブル内容
  - SDKバージョン
