@@ -26,8 +26,8 @@
 1. Geniee Android SDK を解凍します。
 
 2. プロジェクトに広告SDKを追加します。
-  - libs フォルダーが存在しない場合、必要に応じて作成します。
-  - libs フォルダに GenieeAdsSDK / jar ファイルをコピーします。
+  - proj.android-studio/app/libs/ フォルダーが存在しない場合、必要に応じて作成します。
+  - proj.android-studio/app/libs/ フォルダに GenieeAdsSDK / jar ファイルをコピーします。
     - `GNAdSDK-<version_number>.jar`
   - `app/build.gradle`の'dependencies'に追加します。
     - `compile files('libs/GNAdSDK-x.x.x.jar')`
