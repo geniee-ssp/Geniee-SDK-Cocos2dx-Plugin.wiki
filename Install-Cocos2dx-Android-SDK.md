@@ -4,8 +4,8 @@
 
 インストール手順:
 
-1. Geniee Cocos2dx　SDK のダウンロード
-2. Geniee Android　SDK のダウンロード
+1. Geniee Cocos2dx SDK のダウンロード
+2. Geniee Android SDK のダウンロード
 3. jarライブラリの配置
 4. マニフェストファイルの記述
 
