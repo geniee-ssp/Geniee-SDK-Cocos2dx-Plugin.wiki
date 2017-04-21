@@ -16,6 +16,7 @@
 
 #### Getting Started
   - [[How to Get App ID|how to get AppID-english]]
+  - [How to Get App ID|how to get AppID-english](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/how to get AppID-english)
   - [[The Introduction of Advertising SDK|The Introduction of Advertising SDK-english]]
 
 #### Ads SDK Integration
