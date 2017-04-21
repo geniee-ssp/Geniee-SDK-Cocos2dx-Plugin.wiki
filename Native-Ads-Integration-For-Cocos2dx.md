@@ -22,8 +22,14 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 1. グローバルでSDK初期化します。  
     (例：広告表示画面初期化時。)
     ```cpp
-    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID"); // zone_idが1つの場合
-    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID,YOUR_SSP_APP_ID2"); // zone_idが２つの場合
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
+    ```
+## 複数取得する場合のSDK初期化
+アプリのグローバルでSDK初期化します。
+
+1. カンマ区切りのパラメータでSDK初期化します。  
+    ```cpp
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID,YOUR_SSP_APP_ID2");
     ```
 
 ## ネイティブ広告の取得
