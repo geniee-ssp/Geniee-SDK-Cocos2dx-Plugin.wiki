@@ -3,11 +3,17 @@
 SDK 導入トラブルの解析には、Debugログ出力することで、原因を特定することができます。  
 ただし、アプリリリース時にはログを出力しないようお願いします。
 
-## Debugログ出力の設定
+## Cocos Debugログ出力の設定
 
 - ログ出力フラグを設定します。
+    ```cpp
+    log("NativeAd zoneID=%s", zoneID);
+    ```
+
+## Android Debugログ出力の設定
+- AppActivity.javaや〜Bridge.javaなどにログ出力フラグを設定します。
     ```java
-    adView.setLogPriority(GNAdLogger.INFO);
+    request.setLogPriority(GNAdLogger.INFO);
     ```
 
 - ログ出力フラグの設定一覧
