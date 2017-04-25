@@ -46,7 +46,7 @@ Download Geniee Android SDK from following URL
         compile 'com.android.support:appcompat-v7:24.2.0'
         compile 'com.android.support.constraint:constraint-layout:1.0.0-alpha7'
         compile 'com.google.android.gms:play-services-ads:8.1.0'
-        compile files('libs/GNAdSDK-2.1.4.jar')
+        compile files('libs/GNAdSDK-x.x.x.jar')
     }
     ```
 ![image](images/build-path.png)
