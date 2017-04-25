@@ -58,138 +58,134 @@ Initialize SDK with the global App.
     ```  
     `YOUR_SSP_APP_ID` ​​sets the management ID of the frame within Geniee.
 
-4. Initialize `GNNativeAdRequest` instance  
-  - Initialize API  
-    ```
-    public GNNativeAdRequest(Context context, String zoneids)
-    ```
-  - Example for using Initialize API  
-    ```
-    nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
-    ```  
-thisParameter sets Context of App.  
-`YOUR_SSP_APP_ID` sets managementID of AdZones in Geniee.  
-
-5. Set Implementation class of `GNNativeAdRequestListener` interface  
+4. Set Implementation class of `CCGNNativeAdRequestDelegate` interface  
 
 Native ad load event, you will be notified by the implementation class via the interface.  
-Set the implementation variables of `GNNativeAdRequestListener` interface.  
-    ```java
-    nativeAdRequest.setAdListener(this);
+Set the implementation variables of `CCGNNativeAdRequestDelegate` interface. 
+    ```cpp
+    GNSAdSDK::CCGNNativeAdRequest::setDelegate(this);
     ```
 
-6. Load NativeAds  
-    ```java
-    nativeAdRequest.loadAds(this);
+5. Load NativeAds  
+    ```cpp
+    GNSAdSDK::CCGNNativeAdRequest::loadAds();
     ```
-this parameter sets Context of App.
 
-7. Implement `GNNativeAdRequestListener` interface  
-Implement CallBack function of `GNNativeAdRequestListener` to receive the result of native ad loading event.  
-    ```java
-    public abstract void onNativeAdsLoaded(GNNativeAd[] nativeAds);
-    public abstract void onNativeAdsFailedToLoad();
-    public abstract boolean onShouldStartInternalBrowserWithClick(String landingURL);
+6. Implement `CCGNNativeAdRequestDelegate` interface  
+Implement CallBack function of `CCGNNativeAdRequestDelegate` to receive the result of native ad loading event.  
+    ```cpp
+    virtual void onNativeAdsLoaded(std::vector<GNSAdSDK::CCGNNativeAd*> nativeAds);
+    virtual void onNativeAdsFailedToLoad();
+    virtual bool onShouldStartInternalBrowserWithClick(const char* url);
     ```
-Received native ads `GNNativeAd` is return by an array of `nativeAds` arguments.  
-Distribution processing of multiple native advertising, done in `GNNativeAd` of` zoneID` information.  
+
+Received native ads `CCGNNativeAd` is return by an array of `nativeAds` arguments.  
+Distribution processing of multiple native advertising, done in `CCGNNativeAd` of` zoneID` information.  
 The number of elements in the array `nativeAds` :  
-    - one : Select one APP_ID when Initialize `GNNativeAdRequest`   
+    - one : Select one APP_ID when Initialize `CCGNNativeAdRequest`   
 
-- Example for implement ListActivity：
-    ```java
-    import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
-    import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequest;
-    import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequestListener;
-    import jp.co.geniee.gnadsdk.common.GNAdLogger;
+- Example for implement HelloworldScene.h：
+    ```cpp
+    #include "CCGNNativeAd.h"
+    #include "CCGNNativeAdRequest.h"
+    class HelloWorld : public cocos2d::Scene, CCGNNativeAdRequestDelegate
+    {
+    public:
+        static cocos2d::Scene* createScene();
+        virtual bool init();
+        // a selector callback
+        void menuCloseCallback(cocos2d::Ref* pSender);
+        // implement the "static create()" method manually
+        CREATE_FUNC(HelloWorld);
+        // CCGNNativeAdRequestDelegate callback
+        virtual void onNativeAdsLoaded(std::vector<GNSAdSDK::CCGNNativeAd*> nativeAds);
+        virtual void onNativeAdsFailedToLoad();
+        virtual bool onShouldStartInternalBrowserWithClick(const char* url);
+    };
+    ```
 
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
-    GNNativeAdRequest nativeAdRequest;
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        nativeAdRequest = new GNNativeAdRequest(this, "YOUR_SSP_APP_ID");
-        nativeAdRequest.setAdListener(this);
-        //nativeAdRequest.setGeoLocationEnable(true);
-        nativeAdRequest.loadAds(this);
+- Example for implement HelloworldScene.cpp：
+    ```cpp
+    #include "HelloWorldScene.h"
+    USING_NS_CC;
+    Scene* HelloWorld::createScene()
+    {
+        return HelloWorld::create();
     }
-
-    @Override
-    public void onNativeAdsLoaded(GNNativeAd[] nativeAds) {
-        for(int i=0; i<nativeAds.length; i++) {
-            queueAds.enqueue(nativeAds[i]);
+    // on "init" you need to initialize your instance
+    bool HelloWorld::init()
+    {
+        if ( !Scene::init() )
+        {
+            return false;
         }
+        GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
+        GNSAdSDK::CCGNNativeAdRequest::setDelegate(this);
+        GNSAdSDK::CCGNNativeAdRequest::loadAds();
+        return true;
     }
-
-    @Override
-    public void onNativeAdsFailedToLoad() {
-        Log.w("NativeAdSampleActivity","onNativeAdsFailedToLoad");
+    void HelloWorld::onNativeAdsLoaded(std::vector<GNSAdSDK::CCGNNativeAd*> nativeAds) {
+        for (GNSAdSDK::CCGNNativeAd* _nativeAd : nativeAds) {
+            log("NativeAd zoneID=%s", _nativeAd->zoneID);
+            log("NativeAd advertiser=%s", _nativeAd->advertiser);
+            log("NativeAd title=%s", _nativeAd->title);
+            log("NativeAd description=%s", _nativeAd->description);
+            log("NativeAd cta=%s", _nativeAd->cta);
+            log("NativeAd icon_aspectRatio=%f", _nativeAd->icon_aspectRatio);
+            log("NativeAd icon_url=%s", _nativeAd->icon_url);
+            log("NativeAd icon_height=%d", _nativeAd->icon_height);
+            log("NativeAd icon_width=%d", _nativeAd->icon_width);
+            log("NativeAd screenshots_aspectRatio=%f", _nativeAd->screenshots_aspectRatio);
+            log("NativeAd screenshots_url=%s", _nativeAd->screenshots_url);
+            log("NativeAd screenshots_height=%d", _nativeAd->screenshots_height);
+            log("NativeAd screenshots_width=%d", _nativeAd->screenshots_width);
+            log("NativeAd app_appName=%s", _nativeAd->app_appName);
+            log("NativeAd app_appid=%s", _nativeAd->app_appid);
+            log("NativeAd app_rating=%f", _nativeAd->app_rating);
+            log("NativeAd storeURL=%s", _nativeAd->app_storeURL);
+            log("NativeAd targetAge=%s", _nativeAd->app_targetAge);
+            _nativeAd->onTrackingImpression();
+            _nativeAd->onTrackingClick();
+        }
+        log("NativeAd load success.");
     }
-
-    @Override
-    public boolean onShouldStartInternalBrowserWithClick(String landingURL) {
-        Log.i("NativeAdSampleActivity","onShouldStartInternalBrowserWithClick : " + landingURL);
+    void HelloWorld::onNativeAdsFailedToLoad() {
+        log("NativeAd load fatal.");
+    }
+    bool HelloWorld::onShouldStartInternalBrowserWithClick(const char* url) {
+        log("NativeAd click=%s", url);
+        label->setString("NativeAd should start internal browser with click");
         return false;
     }
     ```
 
-
 ## Rendering Native Ad
 
 You need to render Native Ad based on information of received data.  
-- Type of information data, refer definition of `GNNativeAd` class
-- If the information data (String type) is not set, it will be `""`
+- Type of information data, refer definition of `CCGNNativeAd` class
+- If the information data (const char* type) is not set, it will be `""`
 - If the information data (int, double type) is not set, it will be `0`
 
     |  Information Name       |   Type   |   Content of Information   |
     |-----------------|-------|--------------------------|
-    zoneID | String | ID for AdZone in Geniee
-    advertiser | String | Name of client
-    title | String | Title of feed advertisement
-    description | String | description of advertisment
-    cta | String | text for "call to action"
+    zoneID | const char* | ID for AdZone in Geniee
+    advertiser | const char* | Name of client
+    title | const char* | Title of feed advertisement
+    description | const char* | description of advertisment
+    cta | const char* | text for "call to action"
     icon_aspectRatio | double | Aspect ratio of icon image
-    icon_url | String | URL of icon image
+    icon_url | const char* | URL of icon image
     icon_height | int | heigh of icon image
     icon_width | int | width of icon image
     screenshots_aspectRatio | double | aspect ratio of screenshot
-    screenshots_url | String | URL of screenshot image
+    screenshots_url | const char* | URL of screenshot image
     screenshots_height | int | heigh of screenshot image
     screenshots_width | int | width of screenshot image
-    app_appName | String | Name of App
-    app_appid | String | App ID(iOS:number、Android:package)
+    app_appName | const char* | Name of App
+    app_appid | const char* | App ID(iOS:number、Android:package)
     app_rating | double | Evaluation of App
-    app_storeURL | String | URL of App store
-    app_targetAge | String | Target age of App
-
-- Example for Implementation of ListActivity：  
-When Setting is information of native ad in dashboard below :
-    - title
-    - description
-    - icon image URL
-    ```java
-    @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-        ViewHolder holder;
-
-        Object cell = getItem(position);
-        //SDK: Rendering NativeAd content
-        if (cell instanceof GNNativeAd) {
-            holder.textView.setText(((GNNativeAd)cell).title);
-            holder.imageView.setTag(((GNNativeAd)cell).icon_url);
-            new ImageGetTask(holder.imageView, ((GNNativeAd)cell).icon_url).execute();
-            //SDK: Report impression
-            ((GNNativeAd)cell).onTrackingImpression();
-        } else {
-            // Cell display processing other than GNNativeAd
-        }
-        return convertView;
-    }
-    ```
-
-- Example for Implementation of ListActivity Image
-
-    ![image](images/native-ads-sample.png)
+    app_storeURL | const char* | URL of App store
+    app_targetAge | const char* | Target age of App
 
 ## Native ad impressions report
 
@@ -197,49 +193,42 @@ When Setting is information of native ad in dashboard below :
 - For impressions native ads that has been previously reported, can not be reported again.
 - You need to request Native Ad again to display new advertisement.
 
-    ```java
-    nativeAd.onTrackingImpression();
+    ```cpp
+    nativeAd->onTrackingImpression();
     ```
 
 ## Native ad click tracking
 
 - When Native ad is clicked, it will lead to ad landing page in external browser.  
 
-    ```java
-    nativeAd.onTrackingClick();
-    ```
-
-- Example for Implementation of ListActivity：
-    ```java
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        ListView listView = (ListView)parent;
-        Object cell = listView.getItemAtPosition(position);
-        if (cell instanceof GNNativeAd) {
-            //SDK: Report click
-            ((GNNativeAd)cell).onTrackingClick();
-        }
-    }
+    ```cpp
+    nativeAd->onTrackingClick();
     ```
 
 ## Landing page screen transition control when it is clicked
 
 Landing page of Ads starts on an external browser by default,  
-Implement CallBack function of `GNNativeAdRequestListener`,  
+Implement CallBack function of `CCGNNativeAdRequestDelegate`,  
 With URL of landing page it is possible to start in-app browser.  
 In addition, by the return value of function, to control the start-up of an external browser.  
 If it returns `true`, you will need to request AppSide `landingURL`.  
 - false : Start the false external browser.  
 - true  : Do not start the true external browser.  
 
-    ```java
-    public boolean onShouldStartInternalBrowserWithClick(String landingURL)
+    ```cpp
+    virtual bool onShouldStartInternalBrowserWithClick(const char* landingURL)
+    ```
+
+    ```cpp
+    bool HelloWorld::onShouldStartInternalBrowserWithClick(const char* landingURL) {
+        return false;
+    }
     ```
 
 ## Re-acquisition of native advertising
 
 - To view the new ads, you will need to re-acquire Native advertising.
 
-    ```java
-    nativeAdRequest.loadAds(this);
+    ```cpp
+   GNSAdSDK::CCGNNativeAdRequest::loadAds();
     ```
