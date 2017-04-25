@@ -3,7 +3,7 @@
 ### Rule of Bug reports and improvement
 
 - About bug report, please fill in as much as possible.  
- - App ID (Refer [Get AppID](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Get-AppID))  
+ - App ID (Refer [Get AppID](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/How-to-get-AppID-English))  
  - Date and time when trouble occurred  
  - About trouble  
  - SDK Version  
