@@ -35,26 +35,28 @@ Initialize SDK with the global App.
 
 ## Set Up Native Ads
 
-0. Add SDK to your project. [Install Android SDK](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Install-Android-SDK)
-
-1. Import `GNNativeAd`  
-    ```java
-    import jp.co.geniee.sdk.ads.nativead.GNNativeAd;
-    import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequest;
-    import jp.co.geniee.sdk.ads.nativead.GNNativeAdRequestListener;
-    import jp.co.geniee.gnadsdk.common.GNAdLogger;
+1. `CCGNNativeAd`,` CCGNNativeAdRequest` will be imported.
+    ```cpp
+    #include "CCGNNativeAd.h"
+    #include "CCGNNativeAdRequest.h"
     ```
 
-2. Implement `GNNativeAdRequestListener` interface  
-    ```java
-    public class NativeAdSampleActivity extends ListActivity implements GNNativeAdRequestListener {
+2. Implement the `CCGNNativeAdRequestDelegate` interface.
+    ```cpp
+    class HelloWorld : public cocos2d::Scene, CCGNNativeAdRequestDelegate {
     }
     ```
 
-3. Declare `GNNativeAdRequest` variable  
-    ```java
-    GNNativeAdRequest nativeAdRequest;
+3. Initialize an instance of `CCGNNativeAdRequest`.
+  - Initialization API
     ```
+    GNSAdSDK::CCGNNativeAdRequest::initialize(const char* zoneId);
+    ```
+  - Examples of using initialization API
+    ```
+    GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
+    ```  
+    `YOUR_SSP_APP_ID` ​​sets the management ID of the frame within Geniee.
 
 4. Initialize `GNNativeAdRequest` instance  
   - Initialize API  
