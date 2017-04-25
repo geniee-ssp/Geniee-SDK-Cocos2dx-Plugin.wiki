@@ -6,9 +6,6 @@ Cocos2dxNativeAdSDKはAndroidNativeAdSDKをマッピングしています。
 ## サポートOS
 - Androidのみサポートしてます
 
-## Cocos2dx ネイティブ広告の実装準備
-[Android ネイティブ広告の実装](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Native-Ads-Integration-For-Android)
-
 ## クラスとインタフェース
 Android ネイティブ広告配信には、下記クラスを使用します。
 - CCGNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
