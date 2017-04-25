@@ -1,7 +1,7 @@
 **[[目次|Home]]**  
 **スタートガイド**
   - [[App IDの取得|Get-AppID]]
-  - [[広告SDKの導入|Install-Android-SDK]]
+  - [[広告SDKの導入|Install-Cocos2dx-Android-SDK]]
 
 **広告SDKの実装**
   - [[ネイティブ広告|Native-Ads-Integration-For-Cocos2dx]]
