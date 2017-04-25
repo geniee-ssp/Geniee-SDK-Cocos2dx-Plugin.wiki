@@ -6,9 +6,6 @@ Cocos2dxNativeAdSDK maps AndroidNativeAdSDK.
 ## Support OS
 - I only support Android.
 
-## Preparing to implement Cocos2dx native ads
-[Cocos2dx native ad implementation](https://github.com/geniee-ssp/Geniee-Android-SDK/wiki/Native-Ads-Integration-For-Android-English)
-
 ## Class and Interface
 Android native ad delivery, use the following class.  
 - CCGNNativeAdRequest : Class to Request Native Ad with asynchronous
