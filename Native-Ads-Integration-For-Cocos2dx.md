@@ -1,17 +1,26 @@
 ## Cocos2dx ネイティブ広告の実装
 ネイティブ広告では、完成した広告レイアウトを提供するのではなく、広告コンテンツ(部品)を提供することにより、オリジナルデザインで広告を配信する事ができます。タイトルや説明テキスト、アイコンなど、好きなデザインで配信する事が可能です。
 広告インプレッション、広告クリックのトラッキングは、広告SDKで処理します。
-Cocos2dxNativeAdSDKはAndroidNativeAdSDKをマッピングしています。
 
 ## サポートOS
-- Androidのみサポートしてます
+- Android
+- iOS
 
-## クラスとインタフェース
+## Android クラスとインタフェース
 Android ネイティブ広告配信には、下記クラスを使用します。
-- CCGNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
-- CCGNNativeAd ネイティブ広告の情報を提供するためのクラス
-- CCGNNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
+- CCGNSNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
+- CCGNSNativeAd ネイティブ広告の情報を提供するためのクラス
+- CCGNSNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
 - jp_co_geniee_sdk_ads_nativead_GNNativeAdActivityBridge ネイティブ広告のandroidのコールバックを仲介するクラス
+
+## iOS クラスとインタフェース
+iOS ネイティブ広告配信には、下記クラスを使用します。
+
+- CCGNSNativeAdRequest.cpp: 非同期でネイティブ広告を取得するためのクラス
+- CCGNSNativeAd.cpp ネイティブ広告の情報を提供するためのクラス
+- CCGNSNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
+- CCGNSNativeAdReqIOS.mm ネイティブ広告のandroidのコールバックを仲介するクラス
+
 
 ## SDK初期化
 アプリのグローバルでSDK初期化します。
