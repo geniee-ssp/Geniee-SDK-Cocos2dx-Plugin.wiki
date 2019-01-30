@@ -63,6 +63,13 @@ Initialize SDK with the global App.
     GNSAdSDK::CCGNSNativeAdRequest::initialize("YOUR_SSP_APP_ID");
     ```  
     `YOUR_SSP_APP_ID` ​​sets the management ID of the frame within Geniee.
+    
+  - An example of using multiple zone IDs:
+
+    If you want to get multiple ads at once. Please input your zone IDs sepeparated by a commas `,`
+  	```
+  	GNSAdSDK::CCGNSNativeAdRequest::initialize("1234567,8956240,1234643");
+  	```
 
 4. Set Implementation class of `CCGNSNativeAdRequestDelegate` interface  
 
@@ -72,9 +79,16 @@ Set the implementation variables of `CCGNSNativeAdRequestDelegate` interface.
     GNSAdSDK::CCGNSNativeAdRequest::setDelegate(this);
     ```
 
-5. Load NativeAds  
+5. Load NativeAds
+- When you start requesting a single Native Ad
+
     ```cpp
     GNSAdSDK::CCGNSNativeAdRequest::loadAds();
+    ```
+    
+- When you start requesting more than one Native Ad at once
+    ```cpp
+    GNSAdSDK::CCGNSNativeAdRequest::multiLoadAds();
     ```
 
 6. Implement `CCGNSNativeAdRequestDelegate` interface  
@@ -233,8 +247,16 @@ If it returns `true`, you will need to request AppSide `landingURL`.
 
 ## Re-acquisition of native advertising
 
-- To view the new ads, you will need to re-acquire Native advertising.
+- To view the new ads, you will need to re-acquire Native advertising by one of two APIs as the following.
+
+  - When you start requesting a single Native Ad
 
     ```cpp
-   GNSAdSDK::CCGNSNativeAdRequest::loadAds();
+    GNSAdSDK::CCGNSNativeAdRequest::loadAds();
+    ```
+
+  - When you start requesting more than one Native Ad at once
+
+    ```cpp
+    GNSAdSDK::CCGNSNativeAdRequest::multiLoadAds();
     ```

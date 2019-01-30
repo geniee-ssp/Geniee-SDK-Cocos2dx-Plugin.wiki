@@ -19,7 +19,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 - CCGNSNativeAdRequest.cpp: 非同期でネイティブ広告を取得するためのクラス
 - CCGNSNativeAd.cpp ネイティブ広告の情報を提供するためのクラス
 - CCGNSNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
-- CCGNSNativeAdReqIOS.mm ネイティブ広告のandroidのコールバックを仲介するクラス
+- CCGNSNativeAdReqIOS.mm ネイティブ広告のiosのコールバックを仲介するクラス
 
 
 ## SDK初期化
@@ -62,7 +62,12 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
     ```  
     `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
+  - 複数のゾーンIDを使用した例
+  	度に複数の広告を取得したいとします。 ゾーンIDをカンマで区切って入力してください`,`
     
+    ```
+    GNSAdSDK::CCGNSNativeAdRequest::initialize("1234567,8956240,1234643");
+    ``` 
 4. `CCGNNativeAdRequestDelegate`インタフェースの実装クラスを設定します。  
 ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
 `CCGNNativeAdRequestDelegate`インタフェースの実装した変数を設定します。
@@ -71,8 +76,16 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 5. ネイティブ広告をロードします。
+  - 1つのネイティブ広告をリクエストするとき
+	
     ```cpp
     GNSAdSDK::CCGNNativeAdRequest::loadAds();
+    ```
+    
+  - 複数のネイティブ広告をリクエストするとき
+
+    ```cpp
+    GNSAdSDK::CCGNSNativeAdRequest::multiLoadAds();
     ```
 
 6. `CCGNNativeAdRequestDelegate`インタフェースの実装  
@@ -234,8 +247,13 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 ## ネイティブ広告の再取得
 
-- 新しい広告表示には、ネイティブ広告を再取得する必要があります。
-
+- 新しい広告を表示するには、次の2つのAPIのいずれかを使用してネイティブ広告を再取得する必要があります。
+  - 1つのネイティブ広告をリクエストするとき
     ```cpp
-   GNSAdSDK::CCGNNativeAdRequest::loadAds();
+    GNSAdSDK::CCGNNativeAdRequest::loadAds();
+    ```
+
+  - 複数のネイティブ広告をリクエストするとき
+    ```cpp
+    GNSAdSDK::CCGNSNativeAdRequest::multiLoadAds();
     ```
