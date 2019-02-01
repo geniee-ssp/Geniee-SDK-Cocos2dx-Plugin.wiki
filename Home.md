@@ -3,6 +3,7 @@
 ### スタートガイド
   - [[App IDの取得|Get-AppID]]
   - [[Cocos2dx-Android広告SDKの導入|Install-Cocos2dx-Android-SDK]]
+  - [[Cocos2dx-iOS広告SDKの導入|Install-Cocos2dx-iOS-SDK]]
 
 ### 広告SDKの実装
   - [[ネイティブ広告|Native-Ads-Integration-For-Cocos2dx]]
@@ -17,6 +18,7 @@
 #### Getting Started
   - [[How to Get App ID|How-to-get-AppID-English]]
   - [[The Introduction of Cocos2dx Android advertisement SDK|The Introduction of Cocos2dx Android advertisement SDK-english]]
+  - [[The Introduction of Cocos2dx iOS advertisement SDK|Install-Cocos2dx-iOS-SDK-english]]
 
 #### Ads SDK Integration
   - [[Native Ads|Native-Ads-Integration-For-Cocos2dx-english]]

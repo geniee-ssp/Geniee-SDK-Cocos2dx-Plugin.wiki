@@ -1,17 +1,26 @@
 ## Cocos2dx ネイティブ広告の実装
 ネイティブ広告では、完成した広告レイアウトを提供するのではなく、広告コンテンツ(部品)を提供することにより、オリジナルデザインで広告を配信する事ができます。タイトルや説明テキスト、アイコンなど、好きなデザインで配信する事が可能です。
 広告インプレッション、広告クリックのトラッキングは、広告SDKで処理します。
-Cocos2dxNativeAdSDKはAndroidNativeAdSDKをマッピングしています。
 
 ## サポートOS
-- Androidのみサポートしてます
+- Android
+- iOS
 
-## クラスとインタフェース
+## Android クラスとインタフェース
 Android ネイティブ広告配信には、下記クラスを使用します。
-- CCGNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
-- CCGNNativeAd ネイティブ広告の情報を提供するためのクラス
-- CCGNNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
+- CCGNSNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
+- CCGNSNativeAd ネイティブ広告の情報を提供するためのクラス
+- CCGNSNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
 - jp_co_geniee_sdk_ads_nativead_GNNativeAdActivityBridge ネイティブ広告のandroidのコールバックを仲介するクラス
+
+## iOS クラスとインタフェース
+iOS ネイティブ広告配信には、下記クラスを使用します。
+
+- CCGNSNativeAdRequest.cpp: 非同期でネイティブ広告を取得するためのクラス
+- CCGNSNativeAd.cpp ネイティブ広告の情報を提供するためのクラス
+- CCGNSNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのインタフェース
+- CCGNSNativeAdReqIOS.mm ネイティブ広告のiosのコールバックを仲介するクラス
+
 
 ## SDK初期化
 アプリのグローバルでSDK初期化します。
@@ -53,7 +62,12 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     GNSAdSDK::CCGNNativeAdRequest::initialize("YOUR_SSP_APP_ID");
     ```  
     `YOUR_SSP_APP_ID` は、Geniee内での枠の管理IDを設定します。
+  - 複数のゾーンIDを使用した例
+  	度に複数の広告を取得したいとします。 ゾーンIDをカンマで区切って入力してください`,`
     
+    ```
+    GNSAdSDK::CCGNSNativeAdRequest::initialize("1234567,8956240,1234643");
+    ``` 
 4. `CCGNNativeAdRequestDelegate`インタフェースの実装クラスを設定します。  
 ネイティブ広告ロードイベントのは、インタフェースの実装クラス経由で通知されます。  
 `CCGNNativeAdRequestDelegate`インタフェースの実装した変数を設定します。
@@ -62,8 +76,16 @@ Android ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 5. ネイティブ広告をロードします。
+  - 1つのネイティブ広告をリクエストするとき
+	
     ```cpp
     GNSAdSDK::CCGNNativeAdRequest::loadAds();
+    ```
+    
+  - 複数のネイティブ広告をリクエストするとき
+
+    ```cpp
+    GNSAdSDK::CCGNSNativeAdRequest::multiLoadAds();
     ```
 
 6. `CCGNNativeAdRequestDelegate`インタフェースの実装  
@@ -225,8 +247,13 @@ Android ネイティブ広告配信には、下記クラスを使用します。
 
 ## ネイティブ広告の再取得
 
-- 新しい広告表示には、ネイティブ広告を再取得する必要があります。
-
+- 新しい広告を表示するには、次の2つのAPIのいずれかを使用してネイティブ広告を再取得する必要があります。
+  - 1つのネイティブ広告をリクエストするとき
     ```cpp
-   GNSAdSDK::CCGNNativeAdRequest::loadAds();
+    GNSAdSDK::CCGNNativeAdRequest::loadAds();
+    ```
+
+  - 複数のネイティブ広告をリクエストするとき
+    ```cpp
+    GNSAdSDK::CCGNSNativeAdRequest::multiLoadAds();
     ```
